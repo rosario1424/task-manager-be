@@ -6,9 +6,13 @@ const userSchema = new mongoose.Schema({
     email: { type: String, unique: true },
     password: { type: String },
     role: { type: String, enum: ['user','admin'], default: 'user' },
-   // avatarUrl: { type: String },
-    //notificationsEnabled: { type: Boolean, default: true },
-    createdAt: { type: Date, default: Date.now }
+    avatar: { type: String },
+    profilePicture: { type: String, default: '' },
+    phone: { type: String },
+    notificationsEnabled: { type: Boolean, default: true },
+    createdAt: { type: Date, default: Date.now },
+    bio: { type: String },
+    isVerified: { type: Boolean, default: false }
 }, { timestamps: true });
 
 // Hash password
