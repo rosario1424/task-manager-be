@@ -123,12 +123,35 @@ const updateProfile = async (req,res) => {
 
 }
 
+const updateProfilePicture = async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ message: "No file uploaded" });
+
+    const profilePicture = `/uploads/${req.file.filename}`;
+
+    const user = await User.findByIdAndUpdate(
+      req.userId,
+      { profilePicture },
+      { new: true }
+    ).select("-password");
+
+    res.json({
+      message: "Profile picture updated successfully",
+      profilePicture,
+      user
+    });
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
 module.exports = {
     register,
     login,
     getMe,
     logout,
-    updateProfile
+    updateProfile,
+    updateProfilePicture
 };
 
 
